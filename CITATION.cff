@@ -1,6 +1,9 @@
 cff-version: 1.2.0
 message: "If you use HubCore, please cite it as below."
+type: software
 title: "HubCore: Cost sharing for energy hubs"
+url: "https://hccore.streamlit.app/"
+repository-code: "https://github.com/Heimdallr277/HubCore"
 license: MIT
 authors:
   - family-names: Mu

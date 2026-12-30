@@ -38,7 +38,12 @@ with st.container(border=True):
     c1, c2, c3 = st.columns([2, 1, 1])
     st.session_state.setdefault("requested_futures", state.N_DEFAULT if state.is_preset_unchanged() else 50)
     st.session_state.setdefault("requested_seed", state.SEED_DEFAULT)
-    n_fut = c2.selectbox("Futures", [50, 100, 200], key="requested_futures")
+    # Seven or eight firms form up to 255 groups per future, so larger live runs would take too long.
+    choices = [50, 100, 200] if p.n <= 6 else [50]
+    if st.session_state["requested_futures"] not in choices:
+        st.session_state["requested_futures"] = choices[0]
+    n_fut = c2.selectbox("Futures", choices, key="requested_futures",
+                         help=None if p.n <= 6 else "Parks with more than six firms run 50 futures at a time.")
     seed = int(c3.number_input("Seed", 0, 10_000, step=1, key="requested_seed"))
     st.session_state["home_design"] = (n_fut, seed)
     ens = state.get_ensemble(n_fut, seed)

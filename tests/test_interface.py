@@ -3,6 +3,7 @@
 
 import json
 import tomllib
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -13,7 +14,7 @@ from hubcore import allocation, annual_reference, games
 from hubcore import robustness as R
 from hubcore import uncertainty as U
 from hubcore.costs import Assumptions, coalition_costs
-from hubcore.park import EXAMPLE_PARK
+from hubcore.park import EXAMPLE_PARK, Park
 from ui import charts as V
 from ui import featured, style
 
@@ -267,3 +268,15 @@ def test_method_page_benchmarks_match_json():
     html = " ".join(el.value for el in at.markdown)
     assert f"{verification['gap_same_battery_pct']:.2f}%" in html
     assert f"{verification['gap_optimal_pct']:.2f}%" in html
+
+
+def test_large_parks_offer_only_the_short_stress_test():
+    at = AppTest.from_file(APP, default_timeout=180).run().switch_page("app_pages/stress.py").run()
+    assert at.selectbox(key="requested_futures").options == ["50", "100", "200"]
+    park = at.session_state["park"]
+    extra = [replace(firm, name=f"Extra {k}") for k, firm in enumerate(park.firms[:7 - park.n], 1)]
+    at.session_state["park"] = Park(name="Seven firms", firms=(*park.firms, *extra))
+    at.run()
+    assert not at.exception
+    assert at.selectbox(key="requested_futures").options == ["50"]
+    assert at.selectbox(key="requested_futures").value == 50

@@ -2,7 +2,7 @@
 
 **When does sharing grid capacity save a business park money, and which firms could pay less by leaving?** HubCore is a Streamlit app for 2-8 firms. It sizes a shared grid contract and battery from hourly demand, compares six ways to split the annual cost and checks what each subgroup would pay on its own.
 
-[Run locally](#run-locally) · [Model, data and sources](docs/MODEL.md)
+**[Open the live app →](https://hccore.streamlit.app/)** · [Run locally](#run-locally) · [Model, data and sources](docs/MODEL.md)
 
 ![HubCore overview for the six-firm example, with the signing case and the link to future 26.](assets/overview.png)
 
